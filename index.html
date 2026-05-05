@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+
+<title>POLIPONI 2026</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+/* ================= GLOBAL ================= */
+body{
+font-family:'Poppins',sans-serif;
+color:#fff;
+overflow:hidden;
+}
+
+/* ================= HALAMAN 1 (QUEUE) ================= */
+#page1{
+position:fixed;
+inset:0;
+}
+
+/* BACKGROUND */
+.bg-img{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+object-fit:cover;
+z-index:-2;
+}
+.overlay{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,0.6);
+z-index:-1;
+}
+
+/* BOX */
+.box{
+position:absolute;
+top:50%;left:50%;
+transform:translate(-50%,-50%);
+width:95%;max-width:600px;
+background:rgba(0,0,0,0.75);
+border:2px solid #00ffd5;
+box-shadow:0 0 40px rgba(0,255,200,0.3);
+padding:25px;
+border-radius:12px;
+backdrop-filter:blur(8px);
+}
+
+.logo{
+font-size:42px;
+font-weight:900;
+text-align:center;
+letter-spacing:3px;
+color:#00ffd5;
+}
+
+.sub{text-align:center;margin-top:5px;font-size:13px;opacity:.7}
+
+.metrics{
+display:flex;
+justify-content:space-between;
+margin-top:20px;
+font-size:14px;
+}
+.metrics div{
+background:rgba(0,0,0,0.6);
+padding:10px;
+border:1px solid #00ffd5;
+width:32%;
+text-align:center;
+}
+
+.queue{text-align:center;margin-top:25px;font-size:18px;}
+.queue span{font-size:50px;color:#00ffd5;display:block;}
+
+.progress-wrap{
+margin-top:20px;height:18px;background:#000;border-radius:20px;overflow:hidden;
+}
+.progress{
+height:100%;width:0%;
+background:linear-gradient(90deg,#00ffd5,#00ff88);
+transition:width 1s linear;
+}
+
+.feed{
+margin-top:20px;height:120px;overflow:hidden;
+font-size:12px;background:rgba(0,0,0,0.6);
+padding:10px;border:1px solid #00ffd5;
+}
+
+.btn{
+margin-top:20px;width:100%;
+padding:14px;border:none;
+background:#00ffd5;color:#000;
+font-weight:900;
+opacity:.3;pointer-events:none;
+}
+.btn.active{opacity:1;pointer-events:auto}
+
+/* ================= HALAMAN 2 ================= */
+#page2{
+display:none;
+background:#f4f6fb;
+color:#222;
+min-height:100vh;
+overflow:auto;
+}
+
+/* HERO */
+.hero{
+height:420px;
+display:flex;
+align-items:flex-end;
+padding:35px;
+background:url('POSTER-KAMU.jpg') center/cover no-repeat;
+position:relative;
+}
+.hero::before{
+content:'';
+position:absolute;
+inset:0;
+background:linear-gradient(to top, rgba(0,0,0,0.75), rgba(0,0,0,0.2));
+}
+.hero-content{position:relative;color:white;}
+
+.badge{
+display:inline-block;
+padding:10px 18px;
+border-radius:999px;
+background:rgba(255,255,255,0.15);
+font-size:13px;
+margin-bottom:16px;
+}
+
+.hero h1{font-size:42px;font-weight:800}
+.hero p{font-size:15px}
+
+/* CARD */
+.container{width:92%;max-width:1000px;margin:auto;}
+
+.card{
+background:white;
+margin-top:-70px;
+border-radius:24px;
+padding:28px;
+box-shadow:0 15px 35px rgba(0,0,0,0.08);
+}
+
+.info-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+}
+
+.info-item{
+display:flex;
+padding:18px;
+border-radius:20px;
+background:#fafaff;
+}
+
+.icon{
+width:56px;height:56px;
+border-radius:18px;
+background:linear-gradient(135deg,#6a00ff,#9b00ff);
+display:flex;
+align-items:center;
+justify-content:center;
+color:white;
+margin-right:16px;
+}
+
+.tabs{display:flex;gap:10px;margin-top:30px;}
+.tab{
+flex:1;padding:14px;
+background:#eee;border-radius:14px;text-align:center;
+cursor:pointer;
+}
+.tab.active{
+background:linear-gradient(135deg,#6a00ff,#9b00ff);
+color:white;
+}
+
+.tab-content{display:none;margin-top:20px;}
+.tab-content.active{display:block}
+
+.floating-btn{
+position:fixed;
+bottom:20px;left:50%;
+transform:translateX(-50%);
+padding:16px 30px;
+border:none;
+border-radius:999px;
+background:linear-gradient(135deg,#6a00ff,#9b00ff);
+color:white;
+font-weight:700;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= PAGE 1 ================= -->
+<div id="page1">
+
+<img src="background.jpg" class="bg-img">
+<div class="overlay"></div>
+
+<div class="box">
+<div class="logo">POLIPONI</div>
+<div class="sub">TIKET REGULER DIBUKA</div>
+
+<div class="metrics">
+<div>👥 Online<br><b id="online">1200</b></div>
+<div>⚡ TPS<br><b>32</b></div>
+<div>🎟️ Sisa<br><b id="stock">87</b></div>
+</div>
+
+<div class="queue">
+POSISI ANDA
+<span id="queue">120</span>
+</div>
+
+<div class="progress-wrap">
+<div class="progress" id="bar"></div>
+</div>
+
+<div class="feed" id="feed"></div>
+
+<button class="btn" id="btn" onclick="enter()">MASUK KE PEMBELIAN</button>
+</div>
+
+</div>
+
+<!-- ================= PAGE 2 ================= -->
+<div id="page2">
+
+<section class="hero">
+<div class="hero-content">
+<div class="badge">🎟️ SHEILA ON 7</div>
+<h1>POLIPONI 2026</h1>
+<p>Sheila On 7 • Bali United Training Center</p>
+</div>
+</section>
+
+<div class="container">
+<div class="card">
+
+<div class="info-grid">
+<div class="info-item"><div class="icon">📅</div><div>04 Juli 2026</div></div>
+<div class="info-item"><div class="icon">⏰</div><div>14:00 - 23:00</div></div>
+<div class="info-item"><div class="icon">📍</div><div>Bali United Training Center</div></div>
+</div>
+
+<div class="tabs">
+<div class="tab active" onclick="openTab(0)">Deskripsi</div>
+<div class="tab" onclick="openTab(1)">S&K</div>
+</div>
+
+<div class="tab-content active">
+<p>Event konser spesial Sheila On 7.</p>
+</div>
+
+<div class="tab-content">
+<ul><li>Tiket tidak dapat refund</li></ul>
+</div>
+
+</div>
+</div>
+
+<button class="floating-btn">🎟️ Beli Tiket</button>
+
+</div>
+
+<script>
+let queue=120, online=1200, stock=87, percent=0;
+
+const elQueue=document.getElementById('queue');
+const elOnline=document.getElementById('online');
+const elStock=document.getElementById('stock');
+const bar=document.getElementById('bar');
+const btn=document.getElementById('btn');
+
+const totalDuration=120000;
+const intervalTime=2000;
+const steps=totalDuration/intervalTime;
+const queueStep=queue/steps;
+
+setInterval(()=>{
+if(queue>1){
+ queue-=queueStep;
+ percent+=(100/steps);
+}
+
+online+=Math.floor(Math.random()*10)-5;
+if(Math.random()>0.8 && stock>0) stock--;
+
+elQueue.innerText=Math.floor(queue);
+elOnline.innerText=online;
+elStock.innerText=stock;
+
+bar.style.width=percent+"%";
+
+if(queue<=3){
+ btn.classList.add('active');
+}
+},intervalTime);
+
+/* PINDAH HALAMAN */
+function enter(){
+document.getElementById('page1').style.display="none";
+document.getElementById('page2').style.display="block";
+document.body.style.overflow="auto";
+}
+
+/* TAB */
+function openTab(i){
+const tabs=document.querySelectorAll('.tab');
+const contents=document.querySelectorAll('.tab-content');
+
+tabs.forEach((t,idx)=>t.classList.toggle('active',idx===i));
+contents.forEach((c,idx)=>c.classList.toggle('active',idx===i));
+}
+</script>
+
+</body>
+</html>
